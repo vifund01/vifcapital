@@ -29,8 +29,8 @@ body {
   font-family: 'Inter', sans-serif;
   background: var(--white);
   color: var(--dark);
-  font-size: 16px;
-  line-height: 1.7;
+  font-size: 17px;
+  line-height: 1.8;
   overflow-x: hidden;
 }
 
@@ -42,8 +42,10 @@ nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: nowrap;
   padding: 0 5%;
-  height: 68px;
+  height: 64px;
+  min-height: 64px;
   background: rgba(31,56,100,0.97);
   backdrop-filter: blur(12px);
   border-bottom: 2px solid var(--blue);
@@ -51,11 +53,13 @@ nav {
 
 .nav-brand {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.4rem;
+  font-size: 1.75rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--white);
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .nav-brand span { color: var(--blue); }
 
@@ -146,7 +150,7 @@ nav {
 .hero-headline {
   font-family: 'Cormorant Garamond', serif;
   font-size: clamp(2.8rem, 6vw, 5.5rem);
-  font-weight: 300;
+  font-weight: 600;
   line-height: 1.08;
   color: var(--white);
   max-width: 820px;
@@ -160,12 +164,12 @@ nav {
 }
 
 .hero-body {
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 300;
   color: var(--ddeeff);
   max-width: 600px;
   line-height: 1.85;
-  margin-bottom: 3.5rem;
+  margin-bottom: 1.8rem;
   position: relative; z-index: 1;
 }
 
@@ -267,7 +271,7 @@ nav {
 .section-title {
   font-family: 'Cormorant Garamond', serif;
   font-size: clamp(2rem, 3.5vw, 3rem);
-  font-weight: 300;
+  font-weight: 600;
   color: var(--navy);
   line-height: 1.15;
   margin-bottom: 1rem;
@@ -277,7 +281,7 @@ nav {
 .section-title-white { color: var(--white); }
 
 .section-body {
-  font-size: 0.92rem;
+  font-size: 1.05rem;
   font-weight: 300;
   color: var(--muted);
   line-height: 1.85;
@@ -310,18 +314,18 @@ nav {
 
 .feat-card {
   background: var(--white);
-  padding: 2.2rem 1.8rem;
+  padding: 2.8rem 2.2rem;
   position: relative;
   transition: box-shadow 0.2s;
 }
 .feat-card:hover { box-shadow: 0 4px 24px rgba(26,158,212,0.10); z-index: 1; }
 
 .feat-card-icon {
-  width: 40px; height: 40px;
-  border-radius: 4px;
+  width: 56px; height: 56px;
+  border-radius: 6px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 1.1rem;
-  margin-bottom: 1.2rem;
+  font-size: 1.7rem;
+  margin-bottom: 1.5rem;
 }
 .icon-blue { background: rgba(26,158,212,0.12); }
 .icon-green { background: rgba(109,192,55,0.12); }
@@ -329,17 +333,17 @@ nav {
 
 .feat-card-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.25rem;
+  font-size: 1.65rem;
   font-weight: 600;
   color: var(--navy);
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.75rem;
 }
 
 .feat-card-body {
-  font-size: 0.84rem;
+  font-size: 1.05rem;
   font-weight: 300;
   color: var(--muted);
-  line-height: 1.8;
+  line-height: 1.85;
 }
 
 /* ── STRATEGY PILLARS ── */
@@ -377,7 +381,7 @@ nav {
 }
 
 .pillar-body {
-  font-size: 0.82rem;
+  font-size: 0.96rem;
   color: var(--ddeeff);
   font-weight: 300;
   line-height: 1.8;
@@ -458,7 +462,7 @@ nav {
 .meta-role   { background: rgba(109,192,55,0.1); color: var(--green-dk); }
 
 .portfolio-desc {
-  font-size: 0.83rem;
+  font-size: 0.97rem;
   color: var(--muted);
   line-height: 1.75;
   font-weight: 300;
@@ -525,7 +529,7 @@ nav {
 }
 
 .mandate-sub {
-  font-size: 0.82rem;
+  font-size: 0.92rem;
   color: var(--muted);
   font-weight: 300;
 }
@@ -566,7 +570,7 @@ nav {
 }
 
 .bio-text {
-  font-size: 0.9rem;
+  font-size: 1.05rem;
   color: var(--dark);
   line-height: 1.9;
   font-weight: 300;
@@ -619,7 +623,7 @@ nav {
 }
 
 .contact-value {
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--dark);
   font-weight: 300;
   line-height: 1.65;
@@ -737,21 +741,174 @@ footer {
 }
 
 /* ── RESPONSIVE ── */
-@media (max-width: 900px) {
-  .card-grid { grid-template-columns: 1fr; }
-  .pillar-grid { grid-template-columns: 1fr; }
-  .two-col, .two-col-3-2 { grid-template-columns: 1fr; gap: 2.5rem; }
-  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-  .form-row { grid-template-columns: 1fr; }
-  .portfolio-featured { grid-template-columns: 1fr; }
-  .nav-links .hide-mobile { display: none; }
+
+/* Hamburger button - hidden on desktop */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
 }
+.nav-hamburger span {
+  display: block;
+  width: 24px; height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: all 0.25s;
+}
+
+/* Mobile drawer */
+.nav-drawer {
+  display: none;
+  position: fixed;
+  top: 60px; left: 0; right: 0;
+  background: rgba(22, 40, 72, 0.98);
+  backdrop-filter: blur(12px);
+  z-index: 99;
+  flex-direction: column;
+  padding: 1.5rem 5% 2rem;
+  border-bottom: 2px solid var(--blue);
+  gap: 0;
+}
+.nav-drawer.open { display: flex; }
+.nav-drawer a {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ddeeff);
+  text-decoration: none;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  transition: color 0.2s;
+}
+.nav-drawer a:last-child { border-bottom: none; }
+.nav-drawer a:hover { color: var(--white); }
+.nav-drawer .nav-cta {
+  margin-top: 0.75rem;
+  background: var(--green);
+  color: var(--white) !important;
+  text-align: center;
+  padding: 0.85rem 0 !important;
+  border-radius: 2px;
+  border-bottom: none !important;
+}
+
+@media (max-width: 900px) {
+  /* Nav */
+  .nav-links { display: none !important; }
+  .nav-hamburger { display: flex !important; }
+  .nav-brand { font-size: 1.45rem; }
+  nav { height: 60px; min-height: 60px; }
+
+  /* Grids → single column */
+  .card-grid { grid-template-columns: 1fr !important; }
+  .pillar-grid { grid-template-columns: 1fr !important; }
+  .two-col, .two-col-3-2 { grid-template-columns: 1fr !important; gap: 2.5rem; }
+  .contact-grid { grid-template-columns: 1fr !important; gap: 2.5rem; }
+  .form-row { grid-template-columns: 1fr !important; }
+  .portfolio-featured { grid-template-columns: 1fr !important; }
+  .portfolio-grid { grid-template-columns: 1fr !important; }
+  .strategy-bottom { grid-template-columns: 1fr !important; gap: 2.5rem; }
+  .hero-stats { flex-wrap: wrap; gap: 0; }
+  .stat-item { flex: 1 1 45%; border-right: 1px solid rgba(221,238,255,0.12) !important; }
+
+  /* Inline strategy 3-col grid */
+  div[style*="grid-template-columns: repeat(3,1fr)"] {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+  }
+  /* Why us 2-col inline */
+  div[style*="grid-template-columns: 1fr 1fr"] {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+
+  /* Mandate items */
+  .mandate-item { grid-template-columns: auto 1fr !important; }
+  .mandate-tag { display: none; }
+
+  /* Strip stats */
+  .strip { flex-wrap: wrap; gap: 1.5rem; padding: 2rem 5%; }
+  .strip-item { flex: 1 1 40%; }
+
+  /* Hatch featured */
+  .portfolio-featured { gap: 1.5rem !important; }
+  .portfolio-featured > div:last-child { display: none; } /* hide year decoration */
+
+  /* Bio card */
+  .bio-card { padding: 1.8rem 1.5rem; }
+
+  /* Contact rows */
+  .contact-row { grid-template-columns: 70px 1fr !important; }
+}
+
 @media (max-width: 600px) {
-  .section { padding: 60px 5%; }
-  .hero { padding: 110px 5% 60px; }
-  .hero-stats { flex-direction: column; }
-  .stat-item { border-right: 1px solid rgba(221,238,255,0.12) !important; }
-  .strip { gap: 2rem; }
+  /* Sections */
+  .section { padding: 50px 5% !important; }
+  .hero { padding: 90px 5% 45px !important; }
+
+  /* Hero text */
+  .hero-headline { font-size: clamp(2.2rem, 9vw, 3.2rem) !important; margin-bottom: 1.2rem; }
+  .hero-body { font-size: 0.95rem !important; margin-bottom: 2rem; }
+  .hero-eyebrow { font-size: 0.65rem; }
+
+  /* Stats single column */
+  .hero-stats { flex-direction: column; gap: 0; }
+  .stat-item { flex: 1 1 100%; border-right: none !important; border-bottom: 1px solid rgba(221,238,255,0.1); }
+  .stat-item:last-child { border-bottom: none; }
+  .stat-num { font-size: 1.8rem; }
+
+  /* Section titles */
+  .section-title { font-size: clamp(1.7rem, 6vw, 2.4rem) !important; }
+
+  /* Cards */
+  .feat-card { padding: 1.8rem 1.4rem !important; }
+  .feat-card-title { font-size: 1.35rem !important; }
+  .feat-card-body { font-size: 0.95rem !important; }
+
+  /* Tags */
+  .tag { font-size: 0.6rem; padding: 0.22rem 0.6rem; }
+
+  /* Portfolio */
+  .portfolio-featured { padding: 1.8rem 1.4rem !important; }
+  .portfolio-company { font-size: 1.4rem !important; }
+  .portfolio-desc { font-size: 0.9rem !important; }
+
+  /* Mandate list */
+  .mandate-item { gap: 1rem; padding: 1.2rem 0; }
+  .mandate-title { font-size: 1rem; }
+  .mandate-sub { font-size: 0.82rem; }
+
+  /* Bio */
+  .bio-card { padding: 1.5rem 1.2rem; }
+  .bio-name { font-size: 1.4rem; }
+  .bio-text { font-size: 0.95rem !important; }
+
+  /* Contact form */
+  .field input, .field textarea, .field select { font-size: 16px; } /* prevent iOS zoom */
+  .btn-primary { width: 100%; text-align: center; }
+
+  /* Nav brand */
+  .nav-brand { font-size: 1.35rem; }
+
+  /* Strip */
+  .strip { gap: 1rem; }
+  .strip-item { flex: 1 1 45%; }
+  .strip-num { font-size: 1.6rem; }
+
+  /* Footer */
+  footer { flex-direction: column; text-align: center; gap: 0.75rem; }
+  footer > div { justify-content: center; flex-wrap: wrap; }
+
+  /* How We Invest 3-col */
+  div[style*="grid-template-columns: repeat(3,1fr)"] > div {
+    padding: 1.8rem 1.4rem !important;
+  }
 }
 </style>
 </head>
@@ -759,17 +916,28 @@ footer {
 
 <!-- NAV -->
 <nav>
-  <a href="#" class="nav-brand" onclick="showPage('home'); return false;">VIF <span>Capital</span></a>
+  <a href="#" class="nav-brand" onclick="showPage('home'); return false;">VIF&nbsp;<span>Capital</span></a>
   <ul class="nav-links">
     <li><a href="#" onclick="showPage('home'); return false;" id="nav-home">About</a></li>
     <li><span class="nav-divider">|</span></li>
     <li><a href="#" onclick="showPage('im'); return false;" id="nav-im">Investment Management</a></li>
-    <li><span class="nav-divider hide-mobile">|</span></li>
-    <li><a href="#" onclick="showPage('mb'); return false;" id="nav-mb" class="hide-mobile">Merchant Banking</a></li>
+    <li><span class="nav-divider">|</span></li>
+    <li><a href="#" onclick="showPage('mb'); return false;" id="nav-mb">Merchant Banking</a></li>
     <li><span class="nav-divider">|</span></li>
     <li><a href="#" onclick="showPage('contact'); return false;" class="nav-cta" id="nav-contact">Contact</a></li>
   </ul>
+  <button class="nav-hamburger" onclick="toggleDrawer()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<!-- Mobile nav drawer -->
+<div class="nav-drawer" id="nav-drawer">
+  <a href="#" onclick="showPage('home'); closeDrawer(); return false;">About</a>
+  <a href="#" onclick="showPage('im'); closeDrawer(); return false;">Investment Management</a>
+  <a href="#" onclick="showPage('mb'); closeDrawer(); return false;">Merchant Banking</a>
+  <a href="#" onclick="showPage('contact'); closeDrawer(); return false;" class="nav-cta">Contact</a>
+</div>
 
 <!-- ═══════════════════════════════════════ -->
 <!-- PAGE: HOME / ABOUT                      -->
@@ -816,9 +984,9 @@ footer {
       <div class="feat-card" style="cursor:pointer;" onclick="showPage('im')">
         <div class="feat-card-icon icon-blue">📈</div>
         <div class="feat-card-title">Investment Management</div>
-        <p class="feat-card-body">We act as principal investor and fund manager, acquiring and building majority positions in small-to-mid-market education, workforce, and healthcare IT businesses through 8xi Growth Fund I.</p>
+        <p class="feat-card-body">We act as principal investor and fund manager, acquiring and building majority positions in small-to-mid-market education, workforce, and healthcare IT businesses through 8xi Impact Fund.</p>
         <div style="margin-top:1.2rem;">
-          <span class="tag tag-blue">8xi Growth Fund I</span>
+          <span class="tag tag-blue">8xi Impact Fund</span>
           <span class="tag tag-green" style="margin-left:0.4rem;">Principal Capital</span>
         </div>
       </div>
@@ -898,6 +1066,7 @@ footer {
           <span class="tag tag-navy">Australia</span>
           <span class="tag tag-navy">India</span>
           <span class="tag tag-navy">Southeast Asia</span>
+          <span class="tag tag-navy">MENA</span>
         </div>
         <div style="font-size:0.7rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue);margin-top:2rem;margin-bottom:0.75rem;">Sector Focus</div>
         <div class="tag-list">
@@ -919,45 +1088,108 @@ footer {
 <div id="page-im" class="page">
 
   <!-- Hero strip -->
-  <div class="hero" style="min-height:50vh; padding: 130px 5% 60px;">
+  <div class="hero" style="min-height:0; padding: 110px 5% 28px;">
     <div class="hero-eyebrow">Investment Management</div>
     <h1 class="hero-headline" style="font-size:clamp(2.4rem,5vw,4.2rem);">
-      8xi Growth Fund I —<br><em>Operationally embedded.</em><br>Impact oriented.
+      8xi Impact Fund —<br><em>Operationally embedded.</em><br>Impact oriented.
     </h1>
-    <p class="hero-body">We acquire controlling stakes in small-to-mid-market education, workforce, and healthcare IT businesses. We deploy embedded operators and AI from Day 1 to unlock value that capital alone cannot deliver.</p>
-  </div>
-
-  <!-- Fund stats strip -->
-  <div class="strip">
-    <div class="strip-item"><div class="strip-num">$100M</div><div class="strip-label">Target Fund Size</div></div>
-    <div class="strip-item"><div class="strip-num">3–10×</div><div class="strip-label">MOIC Target</div></div>
-    <div class="strip-item"><div class="strip-num">25–35%</div><div class="strip-label">Net IRR Target</div></div>
-    <div class="strip-item"><div class="strip-num">$10M–$30M</div><div class="strip-label">Revenue Range</div></div>
-    <div class="strip-item"><div class="strip-num">2%/20%</div><div class="strip-label">Fee Structure · 8% Hurdle</div></div>
+    <p class="hero-body">We invest in small-to-mid-market education, workforce, and healthcare IT businesses — deploying growth capital, acquisition financing, and buyout structures tailored to each company. Our team embeds operationally from Day 1 to unlock value that capital alone cannot deliver.</p>
   </div>
 
   <!-- Strategy -->
-  <div class="section section-navy">
+  <div class="section section-navy" style="padding-top:60px;">
     <div class="section-eyebrow" style="color:var(--blue);"><span style="background:var(--green);display:inline-block;width:28px;height:2px;border-radius:1px;"></span>Investment Strategy</div>
-    <h2 class="section-title section-title-white">How we invest</h2>
-    <p class="section-body section-body-white">We target established businesses with experienced management teams facing succession, growth capital needs, or operational transformation — then bring fractional executive talent and a centralized AI platform to drive measurable performance improvement.</p>
+    <h2 class="section-title section-title-white">How We Invest</h2>
+    <p class="section-body section-body-white" style="font-size:1.05rem; max-width:720px;">We do not take a "one size fits all" approach. We work with each company to create an individualized structure that best meets the needs of that business and the objectives of its stakeholders — combining patient capital, operational expertise, and a global network.</p>
 
-    <div class="pillar-grid">
-      <div class="pillar">
-        <div class="pillar-num">01</div>
-        <div class="pillar-title">What We Buy</div>
-        <p class="pillar-body">$10M–$30M revenue companies with 0–$3M EBITDA. MBOs, successions, and distressed turnarounds. Majority or full control with management co-investment required. Education, Workforce &amp; Healthcare IT focus.</p>
+    <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:2px; background:rgba(255,255,255,0.07); margin-top:2.5rem;">
+
+      <!-- Column 1: Company Characteristics -->
+      <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(221,238,255,0.1); padding:2.5rem 2rem;">
+        <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.5rem;">
+          <div style="width:36px;height:36px;border-radius:50%;background:rgba(26,158,212,0.2);display:flex;align-items:center;justify-content:center;font-size:1rem;">🏢</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--white);">Company Characteristics</div>
+        </div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.85rem;">
+          <li style="display:flex;gap:0.75rem;align-items:flex-start;font-size:1rem;color:var(--ddeeff);font-weight:300;line-height:1.6;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:0.85rem;">
+            <span style="color:var(--green);font-size:0.8rem;margin-top:4px;flex-shrink:0;">◆</span>3+ years of operating history
+          </li>
+          <li style="display:flex;gap:0.75rem;align-items:flex-start;font-size:1rem;color:var(--ddeeff);font-weight:300;line-height:1.6;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:0.85rem;">
+            <span style="color:var(--green);font-size:0.8rem;margin-top:4px;flex-shrink:0;">◆</span>Demonstrated growth trajectory with strong recurring revenues
+          </li>
+          <li style="display:flex;gap:0.75rem;align-items:flex-start;font-size:1rem;color:var(--ddeeff);font-weight:300;line-height:1.6;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:0.85rem;">
+            <span style="color:var(--green);font-size:0.8rem;margin-top:4px;flex-shrink:0;">◆</span>Revenues of $10M to $50M
+          </li>
+          <li style="display:flex;gap:0.75rem;align-items:flex-start;font-size:1rem;color:var(--ddeeff);font-weight:300;line-height:1.6;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:0.85rem;">
+            <span style="color:var(--green);font-size:0.8rem;margin-top:4px;flex-shrink:0;">◆</span>EBITDA of at least $1 million
+          </li>
+          <li style="display:flex;gap:0.75rem;align-items:flex-start;font-size:1rem;color:var(--ddeeff);font-weight:300;line-height:1.6;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:0.85rem;">
+            <span style="color:var(--green);font-size:0.8rem;margin-top:4px;flex-shrink:0;">◆</span>Experienced, committed management teams
+          </li>
+          <li style="display:flex;gap:0.75rem;align-items:flex-start;font-size:1rem;color:var(--ddeeff);font-weight:300;line-height:1.6;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:0.85rem;">
+            <span style="color:var(--green);font-size:0.8rem;margin-top:4px;flex-shrink:0;">◆</span>North America, UK, Europe, and select Asia-Pacific markets
+          </li>
+          <li style="display:flex;gap:0.75rem;align-items:flex-start;font-size:1rem;color:var(--ddeeff);font-weight:300;line-height:1.6;">
+            <span style="color:var(--green);font-size:0.8rem;margin-top:4px;flex-shrink:0;">◆</span>Education, Healthcare IT, and Workforce Development sectors
+          </li>
+        </ul>
       </div>
-      <div class="pillar">
-        <div class="pillar-num">02</div>
-        <div class="pillar-title">How We Win</div>
-        <p class="pillar-body">Fractional CFO + COO + CMO deployed from Day 1. Centralized AI platform rolled out across every holding. We are operators as well as investors — our principals have served as Executive Chairman, board director, and interim C-suite.</p>
+
+      <!-- Column 2: Investment Size & Structure -->
+      <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(221,238,255,0.1); padding:2.5rem 2rem;">
+        <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.5rem;">
+          <div style="width:36px;height:36px;border-radius:50%;background:rgba(109,192,55,0.2);display:flex;align-items:center;justify-content:center;font-size:1rem;">💼</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--white);">Investment Size &amp; Structure</div>
+        </div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.85rem;">
+          <li style="display:flex;gap:0.75rem;align-items:flex-start;font-size:1rem;color:var(--ddeeff);font-weight:300;line-height:1.6;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:0.85rem;">
+            <span style="color:var(--blue);font-size:0.8rem;margin-top:4px;flex-shrink:0;">◆</span>Flexible target investment size
+          </li>
+          <li style="display:flex;gap:0.75rem;align-items:flex-start;font-size:1rem;color:var(--ddeeff);font-weight:300;line-height:1.6;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:0.85rem;">
+            <span style="color:var(--blue);font-size:0.8rem;margin-top:4px;flex-shrink:0;">◆</span>Co-invest with institutional and family office partners
+          </li>
+          <li style="display:flex;gap:0.75rem;align-items:flex-start;font-size:1rem;color:var(--ddeeff);font-weight:300;line-height:1.6;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:0.85rem;">
+            <span style="color:var(--blue);font-size:0.8rem;margin-top:4px;flex-shrink:0;">◆</span>Control and significant minority transactions
+          </li>
+          <li style="display:flex;gap:0.75rem;align-items:flex-start;font-size:1rem;color:var(--ddeeff);font-weight:300;line-height:1.6;">
+            <span style="color:var(--blue);font-size:0.8rem;margin-top:4px;flex-shrink:0;">◆</span>Flexible capital structure:
+            <div style="display:flex;flex-direction:column;gap:0.5rem;margin-top:0.6rem;padding-left:0.5rem;border-left:2px solid rgba(26,158,212,0.3);">
+              <div style="font-size:0.92rem;color:var(--ddeeff);opacity:0.8;">Subordinated Debt</div>
+              <div style="font-size:0.92rem;color:var(--ddeeff);opacity:0.8;">Preferred Stock</div>
+              <div style="font-size:0.92rem;color:var(--ddeeff);opacity:0.8;">Common Equity</div>
+            </div>
+          </li>
+        </ul>
       </div>
-      <div class="pillar">
-        <div class="pillar-num">03</div>
-        <div class="pillar-title">Why Now</div>
-        <p class="pillar-body">200K+ businesses face owner succession by 2030. Fewer than 5% of institutional PE deploys below $5M EBITDA. AI disruption creates urgent retooling demand — and a 15× growth opportunity in digital adoption across education.</p>
+
+      <!-- Column 3: Transaction Types -->
+      <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(221,238,255,0.1); padding:2.5rem 2rem;">
+        <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.5rem;">
+          <div style="width:36px;height:36px;border-radius:50%;background:rgba(201,151,58,0.2);display:flex;align-items:center;justify-content:center;font-size:1rem;">🔄</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--white);">Transaction Types</div>
+        </div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.85rem;">
+          <li style="display:flex;gap:0.75rem;align-items:flex-start;font-size:1rem;color:var(--ddeeff);font-weight:300;line-height:1.6;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:0.85rem;">
+            <span style="color:#C9973A;font-size:0.8rem;margin-top:4px;flex-shrink:0;">◆</span>Growth Capital
+          </li>
+          <li style="display:flex;gap:0.75rem;align-items:flex-start;font-size:1rem;color:var(--ddeeff);font-weight:300;line-height:1.6;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:0.85rem;">
+            <span style="color:#C9973A;font-size:0.8rem;margin-top:4px;flex-shrink:0;">◆</span>Acquisition Financing
+          </li>
+          <li style="display:flex;gap:0.75rem;align-items:flex-start;font-size:1rem;color:var(--ddeeff);font-weight:300;line-height:1.6;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:0.85rem;">
+            <span style="color:#C9973A;font-size:0.8rem;margin-top:4px;flex-shrink:0;">◆</span>Shareholder Liquidity
+          </li>
+          <li style="display:flex;gap:0.75rem;align-items:flex-start;font-size:1rem;color:var(--ddeeff);font-weight:300;line-height:1.6;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:0.85rem;">
+            <span style="color:#C9973A;font-size:0.8rem;margin-top:4px;flex-shrink:0;">◆</span>Recapitalizations
+          </li>
+          <li style="display:flex;gap:0.75rem;align-items:flex-start;font-size:1rem;color:var(--ddeeff);font-weight:300;line-height:1.6;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:0.85rem;">
+            <span style="color:#C9973A;font-size:0.8rem;margin-top:4px;flex-shrink:0;">◆</span>Management Buyouts
+          </li>
+          <li style="display:flex;gap:0.75rem;align-items:flex-start;font-size:1rem;color:var(--ddeeff);font-weight:300;line-height:1.6;">
+            <span style="color:#C9973A;font-size:0.8rem;margin-top:4px;flex-shrink:0;">◆</span>Take-Private Transactions
+          </li>
+        </ul>
       </div>
+
     </div>
   </div>
 
@@ -968,7 +1200,7 @@ footer {
 
     <div class="card-grid">
       <div class="feat-card">
-        <div class="feat-card-icon icon-blue" style="font-size:1.3rem;">🎓</div>
+        <div class="feat-card-icon icon-blue" style="font-size:1.7rem;">🎓</div>
         <div class="feat-card-title">K–12 &amp; Higher Education</div>
         <p class="feat-card-body">~$1.3T U.S. market. Baby boomer school owners face imminent succession; EdTech disruption creating urgency to modernize. AI-powered personalization is a proven value lever.</p>
         <div class="tag-list" style="margin-top:0.75rem;">
@@ -978,7 +1210,7 @@ footer {
         </div>
       </div>
       <div class="feat-card">
-        <div class="feat-card-icon icon-green" style="font-size:1.3rem;">⚙️</div>
+        <div class="feat-card-icon icon-green" style="font-size:1.7rem;">⚙️</div>
         <div class="feat-card-title">Workforce &amp; Skilling</div>
         <p class="feat-card-body">~$370B U.S. market. AI disruption forcing massive workforce re-skilling. SMB training providers have strong B2B revenues but lack technology and scale to capture the wave.</p>
         <div class="tag-list" style="margin-top:0.75rem;">
@@ -988,7 +1220,7 @@ footer {
         </div>
       </div>
       <div class="feat-card">
-        <div class="feat-card-icon icon-navy" style="font-size:1.3rem;">🏥</div>
+        <div class="feat-card-icon icon-navy" style="font-size:1.7rem;">🏥</div>
         <div class="feat-card-title">Healthcare IT</div>
         <p class="feat-card-body">~$220B U.S. market. Fragmented vendor landscape and regulatory complexity driving IT consolidation. AI-assisted RCM automation creates high-value recurring revenue plays.</p>
         <div class="tag-list" style="margin-top:0.75rem;">
@@ -1010,7 +1242,7 @@ footer {
       <div class="portfolio-featured">
         <div>
           <span class="portfolio-badge badge-current">Current Holding · Acquired Dec 2025</span>
-          <div class="portfolio-company" style="font-size:1.7rem; margin-top:0.5rem; margin-bottom:0.5rem;">Hatch Early Learning</div>
+          <div class="portfolio-company" style="font-size:1.7rem; margin-top:0.5rem; margin-bottom:0.5rem;"><a href="https://www.hatchearlylearning.com" target="_blank" rel="noopener" style="color:var(--navy);text-decoration:none;border-bottom:2px solid var(--blue);">Hatch Early Learning ↗</a></div>
           <div class="portfolio-meta">
             <span class="meta-tag meta-sector">Early Childhood EdTech</span>
             <span class="meta-tag meta-region">🇺🇸 United States</span>
@@ -1089,8 +1321,8 @@ footer {
   <div class="section section-light" style="text-align:center; padding:60px 5%;">
     <div style="max-width:560px;margin:0 auto;">
       <div class="section-eyebrow" style="justify-content:center;">Investor Relations</div>
-      <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--navy);margin-bottom:1rem;">8xi Growth Fund I is now accepting LP inquiries</h2>
-      <p style="font-size:0.9rem;color:var(--muted);font-weight:300;line-height:1.8;margin-bottom:2rem;">Minimum investment: $10M. For qualified investors only. Please contact us to request the fund overview and LP teaser.</p>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--navy);margin-bottom:1rem;">8xi Impact Fund is now accepting LP inquiries</h2>
+      <p style="font-size:1rem;color:var(--muted);font-weight:300;line-height:1.8;margin-bottom:2rem;">For qualified investors only. Please contact us to request the fund overview and LP teaser.</p>
       <button class="btn-primary" onclick="showPage('contact')">Request Fund Materials</button>
     </div>
   </div>
@@ -1102,7 +1334,7 @@ footer {
 <!-- ═══════════════════════════════════════ -->
 <div id="page-mb" class="page">
 
-  <div class="hero" style="min-height:50vh; padding: 130px 5% 60px;">
+  <div class="hero" style="min-height:0; padding: 110px 5% 28px;">
     <div class="hero-eyebrow">Merchant Banking · IBIS Capital Ltd.</div>
     <h1 class="hero-headline" style="font-size:clamp(2.4rem,5vw,4.2rem);">
       Cross-border M&amp;A<br>for the <em>education</em><br>and human capital economy
@@ -1163,8 +1395,8 @@ footer {
       <div class="mandate-item">
         <div class="mandate-icon icon-blue" style="border-radius:50%;">🏢</div>
         <div>
-          <div class="mandate-title">NetDragon — Promethean &amp; Jumpstart Acquisitions</div>
-          <div class="mandate-sub">Hong Kong / HKSE: 0777 · As Investment Director · EdTech platform build-out · $138M Promethean acquisition</div>
+          <div class="mandate-title">NetDragon — Promethean &amp; Jumpstart <span style="font-size:0.7rem;font-weight:600;color:var(--blue);letter-spacing:0.08em;">HKSE: 0777</span></div>
+          <div class="mandate-sub">Hong Kong · As Investment Director · EdTech platform build-out · $138M Promethean acquisition</div>
         </div>
         <div class="mandate-tag">Principal Role</div>
       </div>
@@ -1179,7 +1411,7 @@ footer {
       <div class="mandate-item">
         <div class="mandate-icon icon-blue" style="border-radius:50%;">📖</div>
         <div>
-          <div class="mandate-title">Epic! / TAL Education Group</div>
+          <div class="mandate-title">Epic! / TAL Education Group <span style="font-size:0.7rem;font-weight:600;color:var(--blue);letter-spacing:0.08em;">NYSE: TAL</span></div>
           <div class="mandate-sub">China · USA · India · K–12 digital reading · Bankruptcy acquisition</div>
         </div>
         <div class="mandate-tag">Bankruptcy M&amp;A</div>
@@ -1200,7 +1432,15 @@ footer {
         </div>
         <div class="mandate-tag">Sell-Side Advisory</div>
       </div>
-      <div class="mandate-item" style="border-bottom:none;opacity:0.5;">
+      <div class="mandate-item">
+        <div class="mandate-icon icon-green" style="border-radius:50%;">🎮</div>
+        <div>
+          <div class="mandate-title">Kidoz / Shoal Games <span style="font-size:0.7rem;font-weight:600;color:var(--blue);letter-spacing:0.08em;">TSX: KIDZ</span></div>
+          <div class="mandate-sub">Canada / TSX · EdTech &amp; children's media · Sell-side advisory · Kids digital platform</div>
+        </div>
+        <div class="mandate-tag">M&amp;A Advisory</div>
+      </div>
+            <div class="mandate-item" style="border-bottom:none;opacity:0.5;">
         <div class="mandate-icon" style="border-radius:50%;background:var(--light);width:42px;height:42px;display:flex;align-items:center;justify-content:center;">+</div>
         <div>
           <div class="mandate-title" style="font-size:1rem;color:var(--muted);">Additional transactions available upon request</div>
@@ -1284,7 +1524,7 @@ footer {
           </div>
           <div class="contact-row">
             <div class="contact-label">Fund</div>
-            <div class="contact-value">8xi Growth Fund I<br><span style="font-size:0.82rem;color:var(--muted);">Accepting LP inquiries · Min. $10M</span></div>
+            <div class="contact-value">8xi Impact Fund<br><span style="font-size:0.82rem;color:var(--muted);">Accepting LP inquiries · Min. $10M</span></div>
           </div>
           <div class="contact-row">
             <div class="contact-label">LinkedIn</div>
@@ -1295,7 +1535,7 @@ footer {
         <div style="padding:1.8rem;background:var(--light);border-left:3px solid var(--green);">
           <div style="font-size:0.68rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue);margin-bottom:0.6rem;">I'm interested in…</div>
           <div style="font-size:0.85rem;color:var(--muted);font-weight:300;line-height:1.8;">
-            · LP investment in 8xi Growth Fund I<br>
+            · LP investment in 8xi Impact Fund<br>
             · Sell-side M&A advisory mandate<br>
             · Buy-side sourcing or co-investment<br>
             · Cross-border strategic partnership<br>
@@ -1327,7 +1567,7 @@ footer {
           <label>I'm reaching out about</label>
           <select>
             <option value="">Select a topic</option>
-            <option>LP investment — 8xi Growth Fund I</option>
+            <option>LP investment — 8xi Impact Fund</option>
             <option>Investment opportunity (sell-side)</option>
             <option>M&A advisory mandate</option>
             <option>Buy-side or co-investment</option>
@@ -1349,7 +1589,7 @@ footer {
 
 <!-- FOOTER (always visible) -->
 <footer>
-  <div class="footer-brand">VIF <span>Capital</span> Partners</div>
+  <div class="footer-brand">VIF&nbsp;<span>Capital</span> Partners</div>
   <div style="display:flex;gap:2rem;align-items:center;flex-wrap:wrap;">
     <a href="#" onclick="showPage('home');return false;" style="font-size:0.72rem;color:var(--ddeeff);opacity:0.5;text-decoration:none;">About</a>
     <a href="#" onclick="showPage('im');return false;" style="font-size:0.72rem;color:var(--ddeeff);opacity:0.5;text-decoration:none;">Investment Management</a>
@@ -1361,17 +1601,31 @@ footer {
 
 <script>
 function showPage(name) {
-  // hide all pages
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  // show target
   document.getElementById('page-' + name).classList.add('active');
-  // scroll to top
   window.scrollTo(0, 0);
-  // update nav highlight (optional, subtle)
   document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('nav-active'));
   const target = document.getElementById('nav-' + name);
   if (target) target.classList.add('nav-active');
 }
+
+function toggleDrawer() {
+  const drawer = document.getElementById('nav-drawer');
+  drawer.classList.toggle('open');
+}
+
+function closeDrawer() {
+  document.getElementById('nav-drawer').classList.remove('open');
+}
+
+// Close drawer when clicking outside
+document.addEventListener('click', function(e) {
+  const drawer = document.getElementById('nav-drawer');
+  const hamburger = document.querySelector('.nav-hamburger');
+  if (drawer.classList.contains('open') && !drawer.contains(e.target) && !hamburger.contains(e.target)) {
+    drawer.classList.remove('open');
+  }
+});
 </script>
 </body>
 </html>
